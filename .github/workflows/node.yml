@@ -52,6 +52,9 @@ jobs:
       - name: login
         run: docker login -u ${{ secrets.DOCKER_USERNAME }} -p ${{ secrets.DOCKER_PASSWORD }}
 
+      - name: Build Docker image
+        run: docker build -t olaniyidsam/my-app-demo:1.0 .
+
       - name: deploy docker to repo
         run:
           docker push olaniyidsam/my-app-demo:1.0
