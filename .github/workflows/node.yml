@@ -3,7 +3,7 @@ name: node js Test
 
 on:
   push:
-    branches: ["stage"]
+    branches: ["master"]
 
 jobs:
   test:
