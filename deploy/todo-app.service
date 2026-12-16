@@ -22,7 +22,7 @@ Group=todo
 WorkingDirectory=/opt/todo-app
 ExecStart=/usr/bin/node server/server.js
 
-# The app reads both of these (see server/server.js and server/store.js).
+# The app reads both of these (see server/server.js and server/store.js)..
 Environment=NODE_ENV=production
 Environment=PORT=3000
 Environment=DATA_FILE=/opt/todo-app/data/todos.json
