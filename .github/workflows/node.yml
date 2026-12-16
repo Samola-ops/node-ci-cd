@@ -3,7 +3,7 @@ name: node js Test
 
 on:
   push:
-    branches: ["feature-CI-testjob"]
+    branches: ["dev"]
 
 jobs:
   test:
