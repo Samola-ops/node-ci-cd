@@ -3,9 +3,9 @@ name: node js Test
 
 on:
   push:
-    branches: ["master"]
+    branches: ["feature-CI-testjob"]
   pull_request:
-    branches: ["master"]
+    branches: ["feature-CI-testjob"]
 
 jobs:
   test:
