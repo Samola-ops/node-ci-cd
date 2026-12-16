@@ -40,7 +40,6 @@ jobs:
       - name: docker tag
         run:
           docker tag demo-app:v1.0 olaniyidsam/my-app-demo:1.0
-          docker tag demo-app:v1.0 olaniyidsam/my-app-demo:latest
 
   delpoy:
     needs: build
@@ -59,4 +58,3 @@ jobs:
       - name: deploy docker to repo
         run:
           docker push olaniyidsam/my-app-demo:1.0
-          docker push olaniyidsam/my-app-demo:latest
