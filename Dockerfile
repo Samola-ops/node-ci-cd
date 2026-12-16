@@ -1,12 +1,12 @@
 FROM node:24.13.1-alpine
 
-WORKDIR /app
+RUN mkdir -p /home/app
 
-COPY package*.json ./
+WORKDIR /home/app
 
-RUN npm ci
+COPY . /home/app
 
-COPY deploy .
+RUN npm install
 
 EXPOSE 3000
 
