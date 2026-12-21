@@ -3,10 +3,10 @@ name: node js Test
 
 on:
   push:
-    branches: ["master", "stage", "feature-CI-testjob"]
-
-  pull_request:
-    branches: [ "stage"]
+    branches:
+      - feature-CI-testjob
+      - stage
+      - master
 
 jobs:
   test:
