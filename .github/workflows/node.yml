@@ -3,7 +3,10 @@ name: node js Test
 
 on:
   push:
-    branches: ["master"]
+    branches: ["master", "stage", "feature-CI-testjob"]
+
+  pull_request:
+    branches: [ "stage"]
 
 jobs:
   test:
@@ -49,12 +52,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set Docker image tag
+        run: |
+          BRANCH_NAME="${GITHUB_REF_NAME,,}"
+          VERSION=$(node -p "require('./package.json').version")
+          
+          IMAGE_NAME="${BRANCH_NAME}-my-app-demo"
+          echo "IMAGE_NAME=$IMAGE_NAME" >> $GITHUB_ENV
+          echo "VERSION=$VERSION" >> $GITHUB_ENV
+
       - name: login
         run: docker login -u ${{ secrets.DOCKER_USERNAME }} -p ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Build Docker image
-        run: docker build -t olaniyidsam/prod-my-app-demo:1.0 .
+        run: docker build -t olaniyidsam/$IMAGE_NAME:$VERSION .
 
       - name: deploy docker to repo
         run:
-          docker push olaniyidsam/prod-my-app-demo:1.0
+          docker push olaniyidsam/$IMAGE_NAME:$VERSION
