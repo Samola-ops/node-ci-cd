@@ -3,11 +3,11 @@ name: node js Test
 
 on:
   push:
-    branches: ["feature-CI-testjob"]
-
-  pull_request:
-    branches: [ "stage", "master"]
-
+    branches:
+      - feature-CI-testjob
+      - stage
+      - master
+      -
 jobs:
   test:
     runs-on: ubuntu-latest
