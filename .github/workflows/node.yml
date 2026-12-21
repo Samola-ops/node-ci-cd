@@ -6,7 +6,7 @@ on:
     branches: ["master", "stage", "feature-CI-testjob"]
 
   pull_request:
-    branches: [ "master" ]
+    branches: [ "stage"]
 
 jobs:
   test:
