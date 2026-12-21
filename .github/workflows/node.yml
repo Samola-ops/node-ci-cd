@@ -7,7 +7,7 @@ on:
       - feature-CI-testjob
       - stage
       - master
-      -
+
 jobs:
   test:
     runs-on: ubuntu-latest
