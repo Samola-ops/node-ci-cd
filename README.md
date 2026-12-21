@@ -1,4 +1,4 @@
-# Simple Full Stack App
+# Siimple Full Stack App
 
 A small todo application built the way most web apps are built: a **REST API**
 on the server, a **web front end** in the browser, and the two talking over
